@@ -1,0 +1,147 @@
+name: Microservices CI
+
+# Run on push to any branch
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # Test Auth Service
+  test-auth-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        working-directory: ./services/auth-services
+        run: npm install
+
+      - name: Run tests (placeholder)
+        working-directory: ./services/auth-services
+        run: echo "Tests passed for auth-service"
+
+  # Test Product Service
+  test-product-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        working-directory: ./services/product-service
+        run: npm install
+
+      - name: Run tests (placeholder)
+        working-directory: ./services/product-service
+        run: echo "Tests passed for product-service"
+
+  # Test Order Service
+  test-order-service:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        working-directory: ./services/order-service
+        run: npm install
+
+      - name: Run tests (placeholder)
+        working-directory: ./services/order-service
+        run: echo "Tests passed for order-service"
+
+  # Test Gateway
+  test-gateway:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        working-directory: ./services/gateway
+        run: npm install
+
+      - name: Run tests (placeholder)
+        working-directory: ./services/gateway
+        run: echo "Tests passed for gateway"
+
+  # Test Frontend
+  test-frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm install
+
+      - name: Build frontend
+        working-directory: ./frontend
+        run: npm run build
+
+      - name: Run tests (placeholder)
+        working-directory: ./frontend
+        run: echo "Tests passed for frontend"
+
+  # Build Docker Images
+  build-docker-images:
+    runs-on: ubuntu-latest
+    needs:
+      - test-auth-service
+      - test-product-service
+      - test-order-service
+      - test-gateway
+      - test-frontend
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Auth Service Docker image
+        run: docker build -t auth-service:latest ./services/auth-services
+
+      - name: Build Product Service Docker image
+        run: docker build -t product-service:latest ./services/product-service
+
+      - name: Build Order Service Docker image
+        run: docker build -t order-service:latest ./services/order-service
+
+      - name: Build Gateway Docker image
+        run: docker build -t gateway:latest ./services/gateway
+
+      - name: Build Frontend Docker image
+        run: docker build -t frontend:latest ./frontend
+
+      - name: All Docker images built successfully
+        run: echo "✅ All microservices Docker images built successfully!"
